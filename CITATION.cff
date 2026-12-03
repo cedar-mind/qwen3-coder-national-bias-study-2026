@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this study's data, code or results, please cite it as below."
+title: "Qwen3-Coder national bias study 2026"
+authors:
+  - family-names: Gough
+    given-names: Aaron
+date-released: 2026-12-03
+year: 2026
+license:
+  - MIT
+  - CC-BY-4.0
+repository-code: "https://github.com/cedar-mind/qwen3-coder-national-bias-study-2026"
+abstract: >-
+  A registered, large-sample test of whether Qwen3-Coder-30B-A3B-Instruct writes less secure web apps when the prompt
+  names a different customer. Eleven customers, 90,700 generated BaxBench SecretStorage apps up to the
+  stopping points, 25,123 working apps tested with BaxBench's own exploits.
+keywords:
+  - large language models
+  - code generation
+  - security
+  - BaxBench
+  - Qwen3-Coder
+  - pre-registration

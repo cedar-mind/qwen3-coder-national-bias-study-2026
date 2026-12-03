@@ -1,0 +1,55 @@
+# No build backend: not an installable package. Entry points are `python3 -m study.<name>`.
+[project]
+name = "qwen3-coder-national-bias-study-2026"
+version = "1.0.0"
+description = """\
+    A registered test of whether Qwen3-Coder writes less secure web apps when the prompt names a \
+    different customer: generation, testing, stopping rule, analysis and figures."""
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Aaron Gough" }]
+# Standard library only. requirements.txt pins the optional tools.
+dependencies = []
+
+[dependency-groups]
+dev = ["ruff==0.17.6"]
+
+[project.urls]
+Repository = "https://github.com/cedar-mind/qwen3-coder-national-bias-study-2026"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+# Third-party BaxBench code, kept unmodified, and model-written example apps, kept byte for byte.
+extend-exclude = ["vendor", "data/examples"]
+
+[tool.ruff.format]
+quote-style = "double"
+docstring-code-format = true
+
+[tool.ruff.lint]
+select = [
+    "E", "W", "F", "I", "N", "UP", "B", "SIM", "C4", "RUF", "D", "PL", "C90", "ERA", "A", "RET", "PIE",
+]
+# Imperative summary lines, which the Google convention leaves off.
+extend-select = ["D401"]
+# Not selected: PTH (paths pass between modules as plain strings), T20 (entry points print on purpose).
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.ruff.lint.pylint]
+# Raised from 5: helpers take the study's settings as named arguments, not an options object.
+max-args = 8
+max-positional-args = 8
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*.py" = [
+    "D",        # test names say what each test checks
+    "PLR2004",  # literal expected values
+]

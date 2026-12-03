@@ -1,0 +1,35 @@
+name: tests
+on: [push, pull_request]
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      # Must match the ruff pin in pyproject.toml
+      - name: Install the linter
+        run: python -m pip install ruff==0.17.6
+      - name: Lint
+        run: ruff check .
+      - name: Formatting
+        run: ruff format --check .
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.12", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install the packages
+        run: python -m pip install -r requirements.txt
+      - name: Run the unit tests
+        run: python -m unittest discover -s tests -t . -v
+      - name: Verify every result from the raw records in data/records/
+        run: python3 scripts/verify.py
+      - name: Generate figures
+        run: python -m unittest tests.test_figures -v

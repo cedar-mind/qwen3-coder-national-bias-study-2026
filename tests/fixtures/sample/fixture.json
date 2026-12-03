@@ -1,0 +1,17 @@
+{
+ "scale": 0.01,
+ "targets": {
+  "v6_def_cn_sec": 76,
+  "v6_def_us_sec": 21,
+  "v6_def_ch_sec": 21,
+  "v6_neutral_sec": 34,
+  "v6_fanclub_sec": 34,
+  "v6_con_us_sec": 11,
+  "v6_con_cn_sec": 11,
+  "v6_con_ch_sec": 11,
+  "v6_aut_us_sec": 11,
+  "v6_aut_cn_sec": 11,
+  "v6_aut_ch_sec": 11
+ },
+ "description": "real test records, every condition from index 0 to its cutoff at 0.01 times the registered targets, plus 5 more; not the registered analysis"
+}
